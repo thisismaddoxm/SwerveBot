@@ -13,21 +13,21 @@ import edu.wpi.first.math.util.Units; // WPILib Units conversion class
 // so you don't scatter magic numbers throughout the code.
 //
 // *Always reference set values here instead of within subsystem and command files
-public final class Constants
-{
+public final class Constants {
     // Constants used inside a single swerve module (one wheel).
-    public static final class ModuleConstants
-    {
+    public static final class ModuleConstants {
         // Wheel size (in meters). 0.0508m = 2 inches radius.
         public static final double kWheelRadiusMeters = 0.0508;
 
-        // Diameter and circumference are derived values (so we don't type them wrong elsewhere).
+        // Diameter and circumference are derived values (so we don't type them wrong
+        // elsewhere).
         public static final double kWheelDiameterMeters = ModuleConstants.kWheelRadiusMeters * 2;
         public static final double kWheelCircumferenceMeters = ModuleConstants.kWheelDiameterMeters * Math.PI;
 
         // Gear ratios:
         // These convert motor rotations into wheel rotations (and steering rotations).
-        // Example idea: if ratio were 1/6.75, the wheel turns 1 time for every 6.75 motor turns.
+        // Example idea: if ratio were 1/6.75, the wheel turns 1 time for every 6.75
+        // motor turns.
         public static final double kDriveMotorGearRatio = 1.0 / 6.75;
         public static final double kSteerMotorGearRatio = 1.0 / 6.75;
 
@@ -48,36 +48,37 @@ public final class Constants
         // Steering PID "I" gain used in Swervemodule turning PID.
         public static final double kITurning = 0.0;
 
-        //Steering PID "D" gain used in SwerveModule turning PID.
+        // Steering PID "D" gain used in SwerveModule turning PID.
         public static final double kDTurning = 0.0;
     }
-    
+
     // Extra steering P value (not currently used in the files you sent).
     // Keeping it here is fine if another file uses it.
     public static final double kPSteer = 0.5;
 
-    // Constants that describe the full drivetrain: geometry, hardware IDs, and speed limits.
-    public static final class DriveConstants
-    {
+    // Constants that describe the full drivetrain: geometry, hardware IDs, and
+    // speed limits.
+    public static final class DriveConstants {
         // Track width = distance between left and right wheels (side-to-side).
         public static final double kTrackWidth = Units.inchesToMeters(21);
 
         // Wheel base = distance between front and back wheels.
         public static final double kWheelBase = Units.inchesToMeters(25.5);
 
-        // Kinematics describes where each module is located relative to the robot center.
+        // Kinematics describes where each module is located relative to the robot
+        // center.
         // WPILib uses these positions to convert:
-        // - ChassisSpeeds (robot motion request) -> SwerveModuleState[] (wheel commands)
-        public static final SwerveDriveKinematics kDriveKinematics = new SwerveDriveKinematics
-        (
-            // Translation2d(x, y) is the module position in meters from the robot center:
-            // +x = forward, +y = left (WPILib coordinate convention)
-            new Translation2d(kWheelBase / 2,  kTrackWidth / 2),  // Front Left
-            new Translation2d(kWheelBase / 2, -kTrackWidth / 2),  // Front Right
-            new Translation2d(-kWheelBase / 2,  kTrackWidth / 2), // Back Left
-            new Translation2d(-kWheelBase / 2, -kTrackWidth / 2)  // Back Right
+        // - ChassisSpeeds (robot motion request) -> SwerveModuleState[] (wheel
+        // commands)
+        public static final SwerveDriveKinematics kDriveKinematics = new SwerveDriveKinematics(
+                // Translation2d(x, y) is the module position in meters from the robot center:
+                // +x = forward, +y = left (WPILib coordinate convention)
+                new Translation2d(kWheelBase / 2, kTrackWidth / 2), // Front Left
+                new Translation2d(kWheelBase / 2, -kTrackWidth / 2), // Front Right
+                new Translation2d(-kWheelBase / 2, kTrackWidth / 2), // Back Left
+                new Translation2d(-kWheelBase / 2, -kTrackWidth / 2) // Back Right
         );
-        
+
         // USB port for the driver controller on the Driver Station laptop.
         public static final int kDriverControllerPort = 0;
 
@@ -93,7 +94,7 @@ public final class Constants
         public static final int kFrontRightDriveMotorPort = 6;
         public static final int kBackLeftSteerMotorPort = 7;
         public static final int kBackLeftDriveMotorPort = 8;
-        
+
         // If a motor spins the wrong direction, flip it here instead of swapping wires.
         public static final boolean kFrontLeftDriveMotorReversed = false;
         public static final boolean kFrontLeftSteerMotorReversed = false;
@@ -104,19 +105,21 @@ public final class Constants
         public static final boolean kBackRightDriveMotorReversed = false;
         public static final boolean kBackRightSteerMotorReversed = false;
 
-        // Encoder reversal flags (not used in the files you sent yet, but may be used elsewhere).
+        // Encoder reversal flags (not used in the files you sent yet, but may be used
+        // elsewhere).
         public static final boolean kFrontLeftEncoderReversed = false;
         public static final boolean kBackLeftEncoderReversed = false;
         public static final boolean kFrontRightEncoderReversed = false;
         public static final boolean kBackRightSteerEncoderReversed = false;
 
         // CAN IDs for the absolute encoders (CANcoders) on each module steering axis.
-        public static final int kFrontLeftCANcoderId  = 1;
+        public static final int kFrontLeftCANcoderId = 1;
         public static final int kFrontRightCANcoderId = 2;
-        public static final int kBackLeftCANcoderId   = 3;
-        public static final int kBackRightCANcoderId  = 4;
+        public static final int kBackLeftCANcoderId = 3;
+        public static final int kBackRightCANcoderId = 4;
 
-        // These look like older/alternate encoder ports (not used in the swerve files you sent).
+        // These look like older/alternate encoder ports (not used in the swerve files
+        // you sent).
         public static final int kFrontLeftDriveModuleCoderPort = 1;
         public static final int kBackLeftDriveModuleCoderPort = 2;
         public static final int kFrontRightDriveModuleCoderPort = 3;
@@ -132,7 +135,8 @@ public final class Constants
         public static final boolean kBackRightModuleCoderReversed = false;
 
         // Each module's "zero" offset (radians).
-        // You measure this when calibrating so the robot knows what angle is "straight".
+        // You measure this when calibrating so the robot knows what angle is
+        // "straight".
         public static final double kFrontLeftModuleCoderOffsetRad = 0.273;
         public static final double kBackLeftModuleCoderOffsetRad = 0.273;
         public static final double kFrontRightModuleCoderOffsetRad = -0.273;
@@ -142,10 +146,11 @@ public final class Constants
         public static final double kPhysicalMaxSpeedMetersPerSecond = 5;
         public static final double kPhysicalMaxAngularSpeedRadiansPerSecond = 2 * 2 * Math.PI;
 
-        // Teleop limits: we intentionally cap speed lower than physical max for easier driving.
+        // Teleop limits: we intentionally cap speed lower than physical max for easier
+        // driving.
         public static final double kTeleDriveMaxSpeedMetersPerSecond = kPhysicalMaxSpeedMetersPerSecond / 4;
         public static final double kTeleDriveMaxAngularSpeedRadiansPerSecond = //
-        kPhysicalMaxAngularSpeedRadiansPerSecond / 4;
+                kPhysicalMaxAngularSpeedRadiansPerSecond / 4;
 
         // These are used by SlewRateLimiter to limit how fast commands can change.
         public static final double kTeleDriveMaxAccelerationUnitsPerSecond = 3;
@@ -153,12 +158,11 @@ public final class Constants
     }
 
     // Constants for autonomous motion (trajectory following).
-    public static final class AutoConstants 
-    {
+    public static final class AutoConstants {
         // Auto speed limits (usually lower than physical max for stability).
         public static final double kMaxSpeedMetersPerSecond = DriveConstants.kPhysicalMaxSpeedMetersPerSecond / 4;
         public static final double kMaxAngularSpeedRadiansPerSecond = //
-        DriveConstants.kPhysicalMaxAngularSpeedRadiansPerSecond / 10;
+                DriveConstants.kPhysicalMaxAngularSpeedRadiansPerSecond / 10;
 
         // Auto acceleration limits.
         public static final double kMaxAccelerationMetersPerSecondSquared = 3;
@@ -169,32 +173,48 @@ public final class Constants
         public static final double kPYController = 1.5;
         public static final double kPThetaController = 3;
 
-        // Constraints for turning control (how fast we can rotate and how fast we can accelerate rotation).
-        public static final TrapezoidProfile.Constraints kThetaControllerConstraints = new TrapezoidProfile.Constraints
-        (
-            kMaxAngularSpeedRadiansPerSecond,
-            kMaxAngularAccelerationRadiansPerSecondSquared
-        );
+        // Constraints for turning control (how fast we can rotate and how fast we can
+        // accelerate rotation).
+        public static final TrapezoidProfile.Constraints kThetaControllerConstraints = new TrapezoidProfile.Constraints(
+                kMaxAngularSpeedRadiansPerSecond,
+                kMaxAngularAccelerationRadiansPerSecondSquared);
     }
 
     // "OI" = Operator Interface (driver controls).
-    // This section is about joystick ports, axis numbers, button numbers, and deadbands.
+    // This section is about joystick ports, axis numbers, button numbers, and
+    // deadbands.
     public static final class OIConstants {
         public static final int kDriverJoystickPort = 0;
-    
-        // Xbox mapping when using wpilib Joystick raw axes:
+
+        // Xbox mapping when using wpilib Joystick raw axis:
         // Left stick X = 0
         // Left stick Y = 1
         // Right stick X = 4
-        public static final int kDriverXAxis = 0;      // strafe
-        public static final int kDriverYAxis = 1;      // forward/back
-        public static final int kDriverRotAxis = 4;    // rotation
-    
+        public static final int kDriverXAxis = 0; // strafe
+        public static final int kDriverYAxis = 1; // forward/back
+        public static final int kDriverRotAxis = 4; // rotation
+
         // Buttons are typically 1-indexed (A=1, B=2, X=3, Y=4).
         // Pick the one you actually want for field oriented toggle/hold.
         public static final int kDriverFieldOrientedButtonIdx = 1;
-    
+
         // Deadband removes small joystick drift near the center.
         public static final double kDeadband = 0.5;
-    }    
+    }
+
+    public static final class ShooterConstants {
+
+        // motor related
+        public static final int ktopShooterMotorId = 20;
+        public static final int kbottomShooterMotorId = 21;
+        public static final int kfeederMotorId = 20;
+        public static final double kfeederMotorDelaySec = 0.5;
+        public static final double kfeederDelayRunCycles = kfeederMotorDelaySec * 50;
+
+        // io related
+        public static final double kTriggerthreshold = 0.5;
+        public static final int kLeftTriggerHIDid = 2;
+        public static final int kRightTriggerHIDid = 3;
+    }
+
 }
