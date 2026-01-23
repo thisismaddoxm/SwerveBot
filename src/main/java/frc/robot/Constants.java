@@ -200,21 +200,28 @@ public final class Constants {
 
         // Deadband removes small joystick drift near the center.
         public static final double kDeadband = 0.5;
+
+        // button id to button name
+        public static final int kAButtonID = 1;
+        public static final int kBButtonID = 2;
+        public static final int kXButtonID = 3;
+        public static final int kYButtonID = 4;
+
+        // trigger related
+        public static final double kTriggerthreshold = 0.2;
+        public static final int kLeftTriggerHIDid = 2;
+        public static final int kRightTriggerHIDid = 3;
     }
 
     public static final class ShooterConstants {
 
-        // motor related
+        // motor related these values are temporary
         public static final int ktopShooterMotorId = 20;
         public static final int kbottomShooterMotorId = 21;
         public static final int kfeederMotorId = 20;
         public static final double kfeederMotorDelaySec = 0.5;
         public static final double kfeederDelayRunCycles = kfeederMotorDelaySec * 50;
 
-        // io related
-        public static final double kTriggerthreshold = 0.5;
-        public static final int kLeftTriggerHIDid = 2;
-        public static final int kRightTriggerHIDid = 3;
     }
 
 }

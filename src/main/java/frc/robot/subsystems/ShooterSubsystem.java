@@ -3,6 +3,7 @@ package frc.robot.subsystems;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ShooterConstants;
 
@@ -26,6 +27,8 @@ public class ShooterSubsystem extends SubsystemBase {
     public boolean shooting = false;
     public boolean feeding = false;
     public boolean shooterStop = false;
+
+    public String shootMode = "score";
 
     // create starting method
     public ShooterSubsystem() {
@@ -60,12 +63,10 @@ public class ShooterSubsystem extends SubsystemBase {
         feederWait = 0;
     }
 
-    public void setShootSpeedAndRun() {
-        // set shoot motors
+    public void RunShoot() {
+        // set shoot motors to true
 
         shooting = true;
-        shooterMotorPowers.put("top", 1.0);
-        shooterMotorPowers.put("bottom", 1.0);
 
         // set feeder motor speed after a delay
         if (feederWait >= ShooterConstants.kfeederDelayRunCycles) {
@@ -78,8 +79,39 @@ public class ShooterSubsystem extends SubsystemBase {
         shooterMotorPowerSet();
     }
 
-    public void changeShootMode() {
+    public void changeShootMode(boolean switchState) {
         // needs at least two modes, pass and score, changes the motor powers
+        switch (shootMode) {
+            case "score":
+                // set score motor powers
+                shooterMotorPowers.put("top", 1.0);
+                shooterMotorPowers.put("bottom", 0.95);
+
+                // display mode in smart dashboard
+                SmartDashboard.putString("shootMode", shootMode);
+                if (switchState) {
+                    shootMode = "pass";
+                    switchState = false;
+                }
+                break;
+            case "pass":
+                // set pass motor powers
+                shooterMotorPowers.put("top", 1.0);
+                shooterMotorPowers.put("bottom", 0.7);
+
+                // display mode in smart dashboard
+                SmartDashboard.putString("shootMode", shootMode);
+
+                if (switchState) {
+                    shootMode = "score";
+                    switchState = false;
+                }
+                break;
+            default:
+                shooterMotorPowers.put("top", 0.0);
+                shooterMotorPowers.put("bottom", 0.0);
+                break;
+        }
     }
 
     public void shooterMotorPowerSet() {

@@ -26,7 +26,7 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.Constants.AutoConstants; // Auto constants
 import frc.robot.Constants.DriveConstants; // Drive constants
 import frc.robot.Constants.OIConstants; // Operator Interface constants
-import frc.robot.Constants.ShooterConstants;
+//import frc.robot.Constants.ShooterConstants; commented as it is not currently needed
 import frc.robot.commands.SwerveJoyStickCommand; // Swerve Joystick command for teleop
 import frc.robot.subsystems.ShooterSubsystem;
 import frc.robot.subsystems.SwerveSubsystem; // Swerve drivetrain subsystem
@@ -39,151 +39,156 @@ import frc.robot.subsystems.SwerveSubsystem; // Swerve drivetrain subsystem
 // - Providing the autonomous command to run in auto
 public class RobotContainer {
 
-    // Subsystem instance (drivetrain)
-    private final SwerveSubsystem swerveSubsystem = new SwerveSubsystem();
-    private final ShooterSubsystem shooterSubsystem = new ShooterSubsystem();
+        // Subsystem instance (drivetrain)
+        private final SwerveSubsystem swerveSubsystem = new SwerveSubsystem();
+        private final ShooterSubsystem shooterSubsystem = new ShooterSubsystem();
 
-    // Driver input device (Joystick can also represent an Xbox controller in
-    // WPILib)
-    private final Joystick driverJoystick = new Joystick(OIConstants.kDriverJoystickPort);
+        // Driver input device (Joystick can also represent an Xbox controller in
+        // WPILib)
+        private final Joystick driverJoystick = new Joystick(OIConstants.kDriverJoystickPort);
 
-    public RobotContainer() {
-        // Default teleop drive command:
-        // The scheduler runs this command automatically whenever nothing else is using
-        // the drivetrain.
-        //
-        // We pass in "Suppliers" (lambdas) so the command can read joystick values LIVE
-        // every loop.
-        // Python analogy: passing functions like lambda: joystick_value
-        swerveSubsystem.setDefaultCommand(new SwerveJoyStickCommand(
-                swerveSubsystem,
+        public RobotContainer() {
+                // Default teleop drive command:
+                // The scheduler runs this command automatically whenever nothing else is using
+                // the drivetrain.
+                //
+                // We pass in "Suppliers" (lambdas) so the command can read joystick values LIVE
+                // every loop.
+                // Python analogy: passing functions like lambda: joystick_value
+                swerveSubsystem.setDefaultCommand(new SwerveJoyStickCommand(
+                                swerveSubsystem,
 
-                // Forward/back axis (negated so pushing forward = positive forward)
-                () -> -driverJoystick.getRawAxis(OIConstants.kDriverYAxis),
+                                // Forward/back axis (negated so pushing forward = positive forward)
+                                () -> -driverJoystick.getRawAxis(OIConstants.kDriverYAxis),
 
-                // Left/right strafe axis
-                () -> driverJoystick.getRawAxis(OIConstants.kDriverXAxis),
+                                // Left/right strafe axis
+                                () -> driverJoystick.getRawAxis(OIConstants.kDriverXAxis),
 
-                // Rotation axis (turning)
-                () -> driverJoystick.getRawAxis(OIConstants.kDriverRotAxis),
+                                // Rotation axis (turning)
+                                () -> driverJoystick.getRawAxis(OIConstants.kDriverRotAxis),
 
-                // Field oriented toggle/hold:
-                // This Supplier returns true/false depending on the button state.
-                () -> !driverJoystick.getRawButton(OIConstants.kDriverFieldOrientedButtonIdx)));
+                                // Field oriented toggle/hold:
+                                // This Supplier returns true/false depending on the button state.
+                                () -> !driverJoystick.getRawButton(OIConstants.kDriverFieldOrientedButtonIdx)));
 
-        // Set up button -> action mappings
-        configureButtonBindings();
-    }
+                // Set up button -> action mappings
+                configureButtonBindings();
+        }
 
-    // Button bindings are kept in one method so RobotContainer stays organized.
-    private void configureButtonBindings() {
+        // Button bindings are kept in one method so RobotContainer stays organized.
+        private void configureButtonBindings() {
 
-        // create trigger objects to use
+                // create trigger objects to use
 
-        // this trigger is not used at the moment (could use for intake or multiple
-        // shooting modes)
-        // Trigger leftTriggerAsButton = new Trigger(() ->
-        // driverJoystick.getRawAxis(ShooterConstants.kLeftTriggerHIDid) >
-        // ShooterConstants.kTriggerthreshold);
+                // this trigger is not used at the moment (could use for intake or multiple
+                // shooting modes)
+                // Trigger leftTriggerAsButton = new Trigger(() ->
+                // driverJoystick.getRawAxis(OIConstants.kLeftTriggerHIDid) >
+                // OIConstants.kTriggerthreshold);
 
-        Trigger rightTriggerAsButton = new Trigger(() -> driverJoystick
-                .getRawAxis(ShooterConstants.kRightTriggerHIDid) > ShooterConstants.kTriggerthreshold);
+                Trigger rightTriggerAsButton = new Trigger(() -> driverJoystick
+                                .getRawAxis(OIConstants.kRightTriggerHIDid) > OIConstants.kTriggerthreshold);
 
-        // Zero heading on button 2:
-        // JoystickButton(...) creates a "trigger" for a physical button.
-        // onTrue(...) means: run the command once when the button is pressed.
-        new JoystickButton(driverJoystick, 2)
-                .onTrue(Commands.runOnce(() -> swerveSubsystem.zeroHeading(), swerveSubsystem));
+                // Zero heading on button 2:
+                // JoystickButton(...) creates a "trigger" for a physical button.
+                // onTrue(...) means: run the command once when the button is pressed.
+                new JoystickButton(driverJoystick, OIConstants.kBButtonID)
+                                .onTrue(Commands.runOnce(() -> swerveSubsystem.zeroHeading(), swerveSubsystem));
 
-        // shooter binds
-        new JoystickButton(driverJoystick, 1)
-                .onTrue(Commands.run(() -> shooterSubsystem.stopShooterMotors(), shooterSubsystem));
-        new JoystickButton(driverJoystick, 1)
-                .onFalse(Commands.runOnce(() -> shooterSubsystem.armShooterMotors(), shooterSubsystem));
+                // shooter binds
+                new JoystickButton(driverJoystick, OIConstants.kYButtonID)
+                                .whileTrue(Commands.run(() -> shooterSubsystem.stopShooterMotors(), shooterSubsystem));
+                new JoystickButton(driverJoystick, OIConstants.kYButtonID)
+                                .onFalse(Commands.runOnce(() -> shooterSubsystem.armShooterMotors(), shooterSubsystem));
 
-        rightTriggerAsButton.onTrue(Commands.run(() -> shooterSubsystem.setShootSpeedAndRun()));
-        rightTriggerAsButton.onFalse(Commands.run(() -> shooterSubsystem.stopShooterMotors()));
-    }
+                new JoystickButton(driverJoystick, OIConstants.kXButtonID)
+                                .onTrue(Commands.runOnce(() -> shooterSubsystem.changeShootMode(true),
+                                                shooterSubsystem));
 
-    // This is called by Robot.java when autonomous starts.
-    // Whatever Command we return here will be scheduled and run during auto.
-    public Command getAutonomousCommand() {
+                rightTriggerAsButton.onTrue(Commands.run(() -> shooterSubsystem.RunShoot()));
+                rightTriggerAsButton.whileFalse(Commands.run(() -> shooterSubsystem.stopShooterMotors()));
+        }
 
-        // 1) Trajectory config:
-        // Sets max speed + max acceleration for trajectory generation.
-        // Also tells WPILib the drivetrain geometry (kinematics) so it can plan
-        // correctly.
-        TrajectoryConfig trajectoryConfig = new TrajectoryConfig(
-                AutoConstants.kMaxSpeedMetersPerSecond,
-                AutoConstants.kMaxAccelerationMetersPerSecondSquared).setKinematics(DriveConstants.kDriveKinematics);
+        // This is called by Robot.java when autonomous starts.
+        // Whatever Command we return here will be scheduled and run during auto.
+        public Command getAutonomousCommand() {
 
-        // 2) Generate a test trajectory:
-        // Start pose -> interior waypoints -> end pose
-        //
-        // Pose2d(x, y, rotation) uses meters for x/y and radians/degrees via
-        // Rotation2d.
-        Trajectory trajectory = TrajectoryGenerator.generateTrajectory(
-                new Pose2d(0, 0, new Rotation2d(0)),
-                List.of(new Translation2d(1, 0), new Translation2d(1, -1)),
-                new Pose2d(2, -1, Rotation2d.fromDegrees(180)),
-                trajectoryConfig);
+                // 1) Trajectory config:
+                // Sets max speed + max acceleration for trajectory generation.
+                // Also tells WPILib the drivetrain geometry (kinematics) so it can plan
+                // correctly.
+                TrajectoryConfig trajectoryConfig = new TrajectoryConfig(
+                                AutoConstants.kMaxSpeedMetersPerSecond,
+                                AutoConstants.kMaxAccelerationMetersPerSecondSquared)
+                                .setKinematics(DriveConstants.kDriveKinematics);
 
-        // 3) Controllers:
-        // These controllers are used by SwerveControllerCommand to correct errors while
-        // following the path.
-        // - xController corrects x position error
-        // - yController corrects y position error
-        PIDController xController = new PIDController(AutoConstants.kPXController, 0, 0);
-        PIDController yController = new PIDController(AutoConstants.kPYController, 0, 0);
+                // 2) Generate a test trajectory:
+                // Start pose -> interior waypoints -> end pose
+                //
+                // Pose2d(x, y, rotation) uses meters for x/y and radians/degrees via
+                // Rotation2d.
+                Trajectory trajectory = TrajectoryGenerator.generateTrajectory(
+                                new Pose2d(0, 0, new Rotation2d(0)),
+                                List.of(new Translation2d(1, 0), new Translation2d(1, -1)),
+                                new Pose2d(2, -1, Rotation2d.fromDegrees(180)),
+                                trajectoryConfig);
 
-        // thetaController corrects heading error (rotation).
-        // "Profiled" means it follows constraints so it doesn't try to spin infinitely
-        // fast.
-        ProfiledPIDController thetaController = new ProfiledPIDController(
-                AutoConstants.kPThetaController, 0, 0, AutoConstants.kThetaControllerConstraints);
+                // 3) Controllers:
+                // These controllers are used by SwerveControllerCommand to correct errors while
+                // following the path.
+                // - xController corrects x position error
+                // - yController corrects y position error
+                PIDController xController = new PIDController(AutoConstants.kPXController, 0, 0);
+                PIDController yController = new PIDController(AutoConstants.kPYController, 0, 0);
 
-        // Heading wraps around (180° is the same direction as -180°),
-        // so we make the controller treat the angle as circular.
-        thetaController.enableContinuousInput(-Math.PI, Math.PI);
+                // thetaController corrects heading error (rotation).
+                // "Profiled" means it follows constraints so it doesn't try to spin infinitely
+                // fast.
+                ProfiledPIDController thetaController = new ProfiledPIDController(
+                                AutoConstants.kPThetaController, 0, 0, AutoConstants.kThetaControllerConstraints);
 
-        // 4) Follow command:
-        // This command will:
-        // - look at the current robot pose (from odometry)
-        // - compare it to the trajectory target pose
-        // - compute the needed robot motion
-        // - convert that into module states
-        // - send those module states to the drivetrain
-        SwerveControllerCommand swerveControllerCommand = new SwerveControllerCommand(
-                trajectory,
+                // Heading wraps around (180° is the same direction as -180°),
+                // so we make the controller treat the angle as circular.
+                thetaController.enableContinuousInput(-Math.PI, Math.PI);
 
-                // How the command gets the robot's current position
-                swerveSubsystem::getPose,
+                // 4) Follow command:
+                // This command will:
+                // - look at the current robot pose (from odometry)
+                // - compare it to the trajectory target pose
+                // - compute the needed robot motion
+                // - convert that into module states
+                // - send those module states to the drivetrain
+                SwerveControllerCommand swerveControllerCommand = new SwerveControllerCommand(
+                                trajectory,
 
-                // Drivetrain geometry
-                DriveConstants.kDriveKinematics,
+                                // How the command gets the robot's current position
+                                swerveSubsystem::getPose,
 
-                // Position controllers
-                xController,
-                yController,
+                                // Drivetrain geometry
+                                DriveConstants.kDriveKinematics,
 
-                // Rotation controller
-                thetaController,
+                                // Position controllers
+                                xController,
+                                yController,
 
-                // How the command outputs to the drivetrain:
-                // It produces SwerveModuleState[] and we pass them to the subsystem method.
-                swerveSubsystem::setModuleStates,
-                swerveSubsystem);
+                                // Rotation controller
+                                thetaController,
 
-        // 5) Wrap with init + stop:
-        // We build a sequence of commands that run in order:
-        // - zero heading
-        // - reset odometry to match the start of the path
-        // - follow the path
-        // - stop the modules at the end
-        return new SequentialCommandGroup(
-                new InstantCommand(() -> swerveSubsystem.zeroHeading()),
-                new InstantCommand(() -> swerveSubsystem.resetOdometry(trajectory.getInitialPose())),
-                swerveControllerCommand,
-                new InstantCommand(() -> swerveSubsystem.stopModules()));
-    }
+                                // How the command outputs to the drivetrain:
+                                // It produces SwerveModuleState[] and we pass them to the subsystem method.
+                                swerveSubsystem::setModuleStates,
+                                swerveSubsystem);
+
+                // 5) Wrap with init + stop:
+                // We build a sequence of commands that run in order:
+                // - zero heading
+                // - reset odometry to match the start of the path
+                // - follow the path
+                // - stop the modules at the end
+                return new SequentialCommandGroup(
+                                new InstantCommand(() -> swerveSubsystem.zeroHeading()),
+                                new InstantCommand(() -> swerveSubsystem.resetOdometry(trajectory.getInitialPose())),
+                                swerveControllerCommand,
+                                new InstantCommand(() -> swerveSubsystem.stopModules()));
+        }
 }
