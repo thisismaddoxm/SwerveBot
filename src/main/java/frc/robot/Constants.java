@@ -215,10 +215,10 @@ public final class Constants {
 
     public static final class ShooterConstants {
 
-        // motor related these values are temporary
+        // motor related these values are temporary ids
         public static final int ktopShooterMotorId = 20;
         public static final int kbottomShooterMotorId = 21;
-        public static final int kfeederMotorId = 20;
+        public static final int kfeederMotorId = 22;
         public static final double kfeederMotorDelaySec = 0.5;
         public static final double kfeederDelayRunCycles = kfeederMotorDelaySec * 50;
 

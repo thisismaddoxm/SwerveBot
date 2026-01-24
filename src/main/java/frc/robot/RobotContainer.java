@@ -105,7 +105,7 @@ public class RobotContainer {
                                 .onTrue(Commands.runOnce(() -> shooterSubsystem.changeShootMode(true),
                                                 shooterSubsystem));
 
-                rightTriggerAsButton.onTrue(Commands.run(() -> shooterSubsystem.RunShoot()));
+                rightTriggerAsButton.whileTrue(Commands.run(() -> shooterSubsystem.RunShoot()));
                 rightTriggerAsButton.whileFalse(Commands.run(() -> shooterSubsystem.stopShooterMotors()));
         }
 
